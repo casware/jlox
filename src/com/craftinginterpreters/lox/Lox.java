@@ -58,8 +58,11 @@ public class Lox {
 
             // Stop if there was a syntax error
             if (hadError) return null;
+
+            // Resolve variables; stop if there is an error
             Resolver resolver = new Resolver(interpreter);
             resolver.resolve(statements);
+            if (hadError) return null;
 
             value = interpreter.interpret(statements);
         } catch(Exception e) {
