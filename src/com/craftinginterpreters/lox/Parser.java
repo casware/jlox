@@ -28,6 +28,8 @@ public class Parser {
     // declaration -> varDecl | statement
     private Stmt declaration() {
         try {
+            // if (match(CLASS)) return classDeclaration();
+            if (match(FUN)) return function("function");
             if (match(VAR)) return varDeclaration();
 
             return statement();
@@ -52,7 +54,6 @@ public class Parser {
     // statement -> printStmt | exprStmt | block
     private Stmt statement() {
         if (match(PRINT)) return printStatement();
-        if (match(FUN)) return functionStatement();
         if (match(LEFT_BRACE)) return new Stmt.Block(block());
         if (match(FOR)) return forStatement();
         if (match(RETURN)) return returnStatement();
@@ -61,11 +62,14 @@ public class Parser {
         return expressionStatement();
     }
 
-    private Stmt functionStatement() {
-        Token name = consume(IDENTIFIER, "Expect function name.");
+    private Stmt.Function function(String kind) {
+        Token name = consume(IDENTIFIER, "Expect " + kind + " name.");
         consume(LEFT_PAREN, "Expect '(' after function name.");
         List<Token> params = new ArrayList<>();
         if (!check(RIGHT_PAREN)) {
+            if (params.size() > maxFunctionArgs) {
+                error(peek(), "Can't have more than " + maxFunctionArgs + " parameters.");
+            }
             do {
                 params.add(consume(IDENTIFIER, "Identifier expected in function parameter list."));
             } while(match(COMMA));
@@ -323,10 +327,6 @@ public class Parser {
         List<Expr> arguments = new ArrayList<>();
         if (!check(RIGHT_PAREN)) {
             do {
-                // limit function arguments to 255
-                if(arguments.size() >= maxFunctionArgs) {
-                    error(peek(), "Can't have more than " + maxFunctionArgs + " arguments");
-                }
                 // parse an or() production since comma operators are not allowed in function call
                 arguments.add(or());
             } while (match(COMMA));
