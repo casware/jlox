@@ -29,8 +29,11 @@ call            -> primary ( "(" arguments? ")" )* ;
 arguments       -> expression ( "," expression )* ;
 
 declaration     -> funDecl
+                    | classDecl
                     | varDecl
                     | statement ;
+classDecl       -> "class" IDENTIFIER "{" function* "}" ;
+/* class Breakfast { cook() { print "yep"; }  serve(who) { print "Enjoy"; } }*/
 funDecl         -> "fun" function ;
 function        -> IDENTIFIER "(" parameters? ")" block;
 parameters      -> IDENTIFIER ( "," IDENTIFIER )* ;

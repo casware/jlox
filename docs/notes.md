@@ -39,3 +39,12 @@ Also an issue with the copying: it is adding an additional empty environment on 
 This is not a good solution in general; will lead to lots of duplicate environments, one for every function definition.
 Many functions could share the same copy if they are defined in the same scope.
 How could that be done?
+
+### Function declaration precedence
+Functions can currently be declared in if blocks like
+`
+ if (1 > 2) { fun x() { print yes; }}
+`
+This seems incorrect; I thought the difference between declarations and statements in the production rules was supposed
+to stop this from happening.
+Investigate.

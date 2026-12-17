@@ -25,10 +25,10 @@ public class Parser {
         return statements;
     }
 
-    // declaration -> varDecl | statement
+    // declaration -> classDecl | funDecl | varDecl | statement
     private Stmt declaration() {
         try {
-            // if (match(CLASS)) return classDeclaration();
+            if (match(CLASS)) return classDeclaration();
             if (match(FUN)) return function("function");
             if (match(VAR)) return varDeclaration();
 
@@ -37,6 +37,20 @@ public class Parser {
             synchronize();
             return null;
         }
+    }
+
+    private Stmt classDeclaration() {
+        Token name = consume(IDENTIFIER, "expect class name.");
+        consume(LEFT_BRACE, "Expect '{' before class body.");
+
+        List<Stmt.Function> methods = new ArrayList<>();
+        while (!check(RIGHT_BRACE) && !isAtEnd()) {
+            methods.add(function("method"));
+        }
+
+        consume(RIGHT_BRACE, "Expect '}' afer class body.");
+        return new Stmt.Class(name, methods);
+
     }
 
     // varDecl -> "var" IDENTIFIER ( "=" expression )? ";"

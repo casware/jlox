@@ -1,4 +1,4 @@
-package com.craftinginterpreters.lox;
+/*package com.craftinginterpreters.lox;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -166,3 +166,4 @@ class AstPrinter implements Expr.Visitor<String>, Stmt.Visitor<String> {
 
     }
 }
+*/
