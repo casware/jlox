@@ -11,3 +11,11 @@ var bagel = Bagel();
 print bagel;
 bagel.prop = "Yes";
 print bagel.prop;
+
+class Tofu {
+      eat() {
+            print "Mmmmmmmm";
+      }
+}
+
+Tofu().eat();
