@@ -20,12 +20,12 @@ ifStmt          ->  "if" "(" expression ")" statement
                     ( "else" statement )? ;
 
 expression      -> assignment ;
-assignment      -> IDENTIFIER "=" assignment | logic_or ;
+assignment      -> (call ".")? IDENTIFIER "=" assignment | logic_or ;
 logic_or        -> logic_and ( "or" logic_and )* ;
 logic_and       -> comma ( "and" comma )* ;
 comma           -> expression "," expression
 unary           -> ( "!" | "-" ) unary | call ;
-call            -> primary ( "(" arguments? ")" )* ;
+call            -> primary ( "(" arguments? ")" | "." IDENTIFIER )* ;
 arguments       -> expression ( "," expression )* ;
 
 declaration     -> funDecl
