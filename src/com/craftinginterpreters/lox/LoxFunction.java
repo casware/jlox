@@ -10,6 +10,13 @@ public class LoxFunction implements LoxCallable {
         this.closure = closure;
     }
 
+    // "bind" a class instance to the closure of a function as "this"
+    LoxFunction bind(LoxInstance instance) {
+        Environment environment = new Environment(closure);
+        environment.define("this", instance);
+        return new LoxFunction(declaration, environment);
+    }
+
     @Override
     public int arity() {
         return declaration.params.size();
