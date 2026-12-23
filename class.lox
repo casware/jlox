@@ -1,0 +1,13 @@
+class VeganCream {
+  serveOn() {
+    return "Scones";
+  }
+}
+
+print VeganCream;
+
+class Bagel {}
+var bagel = Bagel();
+print bagel;
+bagel.prop = "Yes";
+print bagel.prop;
