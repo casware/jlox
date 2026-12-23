@@ -30,3 +30,14 @@ class Cake {
 var cake = Cake();
 cake.flavor = "German chocolate";
 cake.taste();
+
+class Inits {
+      init(flavor) {
+        this.flavor = flavor;
+      }
+}
+
+var inits = Inits("yes");
+print inits.flavor;
+print inits.init("no");
+print inits.flavor;
