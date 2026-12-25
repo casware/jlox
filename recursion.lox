@@ -1,0 +1,40 @@
+fun r(i) {
+    if (i > 2) {
+        return r(i-2) + r(i-1);
+    } else {
+        return 1;
+    }
+}
+
+var a = "global";
+{
+    fun showA() { print a; }
+    showA();
+    var a = "inner";
+    showA();
+}
+{
+    var i = 5;
+    print r(4);
+    /* fun r(i) {
+        if (i > 2) {
+            return i + r(i-1);
+        } else {
+            return 0;
+        }
+    } */
+
+    for (var j = 1; j < 10; j=j+1) {
+        print r(j);
+    }
+
+/*
+    fun s(i) {
+        print i;
+        return i;
+    }
+    s(2);
+    s(s(2));
+    print s(2);
+*/
+}
