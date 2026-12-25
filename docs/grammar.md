@@ -37,3 +37,5 @@ classDecl       -> "class" IDENTIFIER ("<" IDENTIFIER )? "{" function* "}" ;
 funDecl         -> "fun" function ;
 function        -> IDENTIFIER "(" parameters? ")" block;
 parameters      -> IDENTIFIER ( "," IDENTIFIER )* ;
+primary         -> "true" | "false" | "nil" | "this" | NUMBER | STRING | IDENTIFIER | "(" expression ")"
+                    | "super" "." IDENTIFIER ; 

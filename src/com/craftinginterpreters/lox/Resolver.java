@@ -87,6 +87,11 @@ class Resolver implements Stmt.Visitor<Void>, Expr.Visitor<Void> {
             resolve(stmt.superclass);
         }
 
+        // if there is superclass, create a new env that binds super
+        if (stmt.superclass != null) {
+            beginScope();
+            scopes.peek().put("super", true);
+        }
         // Begin a new scope to store "this" and class methods
         beginScope();
         scopes.peek().put("this", true);
@@ -100,6 +105,7 @@ class Resolver implements Stmt.Visitor<Void>, Expr.Visitor<Void> {
         }
 
         endScope();
+        if (stmt.superclass != null) endScope();
 
         currentClass = enclosingClass;
         return null;
@@ -207,6 +213,12 @@ class Resolver implements Stmt.Visitor<Void>, Expr.Visitor<Void> {
     public Void visitSetExpr(Expr.Set expr) {
         resolve(expr.value);
         resolve(expr.object);
+        return null;
+    }
+
+    @Override
+    public Void visitSuperExpr(Expr.Super expr) {
+        resolveLocal(expr, expr.keyword);
         return null;
     }
 

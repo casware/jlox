@@ -51,3 +51,11 @@ class Doughnut {
 class MapleBar < Doughnut {}
 
 MapleBar().cook();
+
+// Using super keyword
+class DirtyBastard < Doughnut {
+      cook() {
+        super.cook();
+        print "Sprinkle oreos and blast face";
+      }
+}
