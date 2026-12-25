@@ -41,3 +41,13 @@ var inits = Inits("yes");
 print inits.flavor;
 print inits.init("no");
 print inits.flavor;
+
+class Doughnut {
+      cook() {
+        print "Fry until golden brown";
+      }
+}
+
+class MapleBar < Doughnut {}
+
+MapleBar().cook();
