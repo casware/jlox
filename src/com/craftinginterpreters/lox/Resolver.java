@@ -79,6 +79,14 @@ class Resolver implements Stmt.Visitor<Void>, Expr.Visitor<Void> {
         declare(stmt.name);
         define(stmt.name);
 
+        if (stmt.superclass != null && stmt.name.lexeme.equals(stmt.superclass.name.lexeme)){
+            Lox.error(stmt.superclass.name, "A class can't inherit from itself");
+        }
+
+        if (stmt.superclass != null) {
+            resolve(stmt.superclass);
+        }
+
         // Begin a new scope to store "this" and class methods
         beginScope();
         scopes.peek().put("this", true);
